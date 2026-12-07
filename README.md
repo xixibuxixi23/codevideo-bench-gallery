@@ -1,9 +1,14 @@
-# CodeVideo Full-Spectrum Pure-Code Visual, Reasoning & Audio-Video Benchmark Gallery
+# CodeVideo Benchmark Gallery
 
-Unified public side-by-side comparison gallery across **6 Groups · 41 Fine-Grained Categories · 41 Tasks × 6 Flagship Models (270 Total Runs)** at true maximum reasoning ceilings (`MAX` / Vertex `XHIGH`):
+Pure-code visual & audio-video generation benchmark across 6 flagship coding agents (`GPT-6.2-Astra`, `GPT-6.2-Sol`, `Claude Opus 5.5`, `Gemini-4-Neon`, `Kimi-K3.1-Pro`, `GLM-5.3`).
 
-1. **Group 1 — Visual Reasoning vs Veo 3 (`R1–R6`, 36 runs)**: Direct head-to-head against Google DeepMind `video-zero-shot` official Veo 3 clips (including 2 official Veo 3 Failure Cases) under forced **Three.js v0.187.0** uniform baseline, with embedded Veo 3 reference clips & keyframe comparison strips.
-2. **Groups 2–6 — Full-Spectrum `bench_v2` (35 categories, 210 free-engine runs + 24 Three.js control runs)**: Text-Only, Image-Conditioned, Video-Conditioned, Control-Conditioned (JSON), and Joint Audio-Video Output (pure-code DSP 48 kHz Stereo AAC + 720p 24fps video, zero diffusion/audio weights). The 4 overlap tasks (`T4_01`, `I2_1_01`, `C1_01`, `AV2_01`) support in-card switching between **Free Engine (`bench_v2`)**, **Forced Three.js**, and **Dual-Row Side-by-Side Comparison**.
+To keep experimental protocols strictly separated and comparable, the gallery is split into **two independent pages**:
 
-- **Live Unified Gallery**: https://xixibuxixi23.github.io/codevideo-bench-gallery/
-- **Standalone Three.js Baseline Permalink**: https://xixibuxixi23.github.io/codevideo-bench-gallery/threejs/
+1. **Open-Toolchain Main Benchmark (`/`)** — https://xixibuxixi23.github.io/codevideo-bench-gallery/
+   - **5 Groups · 35 Categories · 35 Tasks × 6 Models = 210 Runs** (including Group 5 Joint Audio-Video pure-code DSP 48 kHz Stereo AAC).
+   - Unified open-toolchain protocol: models choose freely among Blender 4.5.17 LTS (OptiX GPU), Three.js/Playwright, and Python.
+
+2. **Controlled Engine Study & Visual Reasoning (`/threejs/`)** — https://xixibuxixi23.github.io/codevideo-bench-gallery/threejs/
+   - Independent from the 210-run main benchmark totals:
+   - **Experiment A · Visual Reasoning vs Veo 3 (`R1_01–R6_01`, 36 runs)**: forced `Three.js v0.187.0` uniform baseline against Google DeepMind `video-zero-shot`.
+   - **Experiment B · 4-Task Controlled Engine Ablation (`T4_01`, `I2_1_01`, `C1_01`, `AV2_01`)**: side-by-side comparison across Open-Toolchain Auto (`bench_v2`), Forced `Three.js`, Forced `Blender`, and Forced `Python 2D`.
