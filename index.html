@@ -218,6 +218,8 @@ html[data-theme="dark"] .qbtn.active { color: #061224; }
   gap: 4px;
 }
 .tbtn:hover { border-color: var(--accent); color: var(--text); }
+.tbtn.analysis-link { color: var(--accent); background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 32%, var(--border)); font-weight: 600; text-decoration: none; }
+.tbtn.analysis-link:hover { border-color: var(--accent); }
 .tbtn.on { color: #059669; border-color: rgba(5,150,105,0.42); background: rgba(16,185,129,0.09); }
 
 /* Stats Drawer */
@@ -632,6 +634,7 @@ html[data-theme="dark"] .prompt-tab.active { color: #061224; }
         <span class="tb-view" id="viewTitle">全部任务</span>
         <span class="tb-count" id="viewCount">112 题 · 448 局</span>
         <button class="tbtn" id="statsBtn">📊 评测总榜 (448局)</button>
+        <a class="tbtn analysis-link" href="./analysis/"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16h16M3 12l5-6 4 4 5-7"/></svg>实验分析</a>
         <button class="tbtn" id="promptBtn">📋 完整提示词</button>
       </div>
       <div class="tb-right">
