@@ -4,8 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CodeVideo · 三个 Insight 与打分指标</title>
-  <link rel="stylesheet" href="demo.css?v=delta2">
-  <script src="demo.js?v=delta2" defer></script>
+  <link rel="stylesheet" href="demo.css?v=5">
+  <script src="demo.js?v=5" defer></script>
+  <script src="pareto.js" defer></script>
 </head>
 <body>
   <header>
@@ -23,6 +24,7 @@
         <a href="#delta"><i>02</i>高密度信息注入</a>
         <a href="#trial"><i>03</i>局部试跑</a>
         <a href="#metrics"><i>04</i>打分指标</a>
+        <a href="#pareto"><i>05</i>代码量</a>
       </nav>
       <div class="actions">
         <a href="../index.html">返回图库 ↗</a>
@@ -215,7 +217,7 @@
       <p class="lead">敲钟算例中，视频合规、画质满分，五条要求满足了四条。唯一漏掉的，恰好是“槌头敲到钟”。</p>
       <div class="board scoring">
         <section class="data definitions">
-          <h2>单题打分规则</h2>
+          <div class="row"><h2>单题打分规则</h2><a class="more" href="#pareto">独立指标 · 代码量 LOC ↗</a></div>
           <div><strong>TrueSVR</strong><p><b>交付与代码合规</b>　校验视频、音轨规格和源码有无违规读图。不合规记 0，整题归零。</p></div>
           <div><strong>F</strong><p><b>需求达成率</b>　从原题提取 4–6 条等权要求，其中 1–2 条为核心。通过条数除以总条数。</p></div>
           <div><strong>V</strong><p><b>指定风格下的视觉质量</b>　造型、结构与可读性、时间稳定性各评 0、0.5 或 1。三项取均值，任一项确认为 0 就归零。</p></div>
@@ -247,12 +249,47 @@
       </div>
       <p class="note">图库 672 局原生运行的 TrueSVR 为 640 / 672（95.2%）。<a href="../index.html">图库质量榜</a>沿用 v1.0，尚未按 v2.0 全量重评。</p>
     </article>
+    <article data-page="pareto" aria-labelledby="pareto-heading" hidden>
+      <div class="kicker"><b>LOC</b> 独立工程指标 · 不计入主分</div>
+      <h1 id="pareto-heading">视频质量与代码量的 <span>Pareto 前沿</span></h1>
+      <p class="lead">同一批题上，每个点代表一款模型。越靠左代码越少，越靠上质量越高。青色阶梯线显示各个行数预算内的最高观测分。</p>
+      <div class="board tradeoff">
+        <section class="studio" aria-label="质量与代码量散点图">
+          <div class="row controls">
+            <div class="switch" role="group" aria-label="比较题集">
+              <button data-scope="core" aria-pressed="true">Core-28 · 六模型</button>
+              <button data-scope="matched" aria-pressed="false">111 题 · 四模型</button>
+              <button data-scope="bell" aria-pressed="false">敲钟单题</button>
+            </div>
+            <div class="switch" role="group" aria-label="质量裁判">
+              <button data-judge="qwen" aria-pressed="true" title="Qwen3-VL-32B">Qwen3-VL</button>
+              <button data-judge="internvl" aria-pressed="false" title="InternVL3-14B">InternVL3</button>
+            </div>
+          </div>
+          <div id="plot"></div>
+        </section>
+        <section class="data model-panel">
+          <div class="row">
+            <h2>模型对照</h2>
+            <button type="button" class="more" id="export-chart">下载前沿图 ↓</button>
+          </div>
+          <div class="model-cols"><span>模型</span><span id="loc-col">均 LOC ↓</span><span>True CV ↑</span></div>
+          <div id="models" role="group" aria-label="选择模型查看对比"></div>
+          <small id="plot-note"></small>
+        </section>
+      </div>
+      <div class="takeaway" aria-live="polite">
+        <div><h2 id="focus-model"></h2><small id="focus-values"></small></div>
+        <p id="comparison"></p>
+      </div>
+      <p class="note">LOC 统计工作目录中代码文件的非空行，含注释与辅助脚本。质量分沿用图库 v1.0 的 True CV。<button class="more" id="loc-info">查看数据口径 ↗</button></p>
+    </article>
   </main>
 
   <footer class="wrap">
     <div class="row">
       <span class="position" id="number"></span>
-      <div id="progress" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div id="progress" aria-hidden="true"></div>
       <small>按 ← → 翻页</small>
     </div>
     <div class="row">
@@ -260,6 +297,19 @@
       <a id="next" href="#delta">下一个 Insight →</a>
     </div>
   </footer>
+
+  <dialog id="loc-rules" aria-labelledby="loc-title">
+    <div class="row"><h2 id="loc-title">代码量与质量分如何比较？</h2><button class="dismiss" aria-label="关闭">×</button></div>
+    <h3>代码量单列</h3>
+    <p>图库记录的 total_loc 是运行目录内指定代码文件的非空行数，包含注释、文档字符串和辅助脚本，跳过输入、依赖和临时目录。它描述代码规模，不能直接衡量可维护性，也不改变 Score 或 Core-Pass。</p>
+    <h3>两轴使用完全相同的题目</h3>
+    <p>每个点取该模型在所选题集上的平均 LOC 与平均 True CV。两名裁判分别展示。质量分沿用 CodeVideo-Eval v1.0，保留原榜的合规判定与零分，缺失评分不填零。</p>
+    <p><b>Core-28</b> 是六款模型都有两名裁判评分的 28 题。Gemini 在 P11_04 有成片，但记录到 0 个代码文件，按原始记录计 0 行。该值不代表生成视频无需代码。</p>
+    <p><b>共同 111 题</b> 取两代 Astra 与 Opus 均有评分的题目。Astra 6.2 缺少 P01_07 的质量分，因此四款模型都排除这一题。Kimi 和 Gemini 仅有 Core-28 评分。</p>
+    <p><b>敲钟单题</b> 使用 P12_01 的六次原生运行，横轴为对数刻度。此处展示样片的真实记录，与上一页的 v2.0 协议算例分开。</p>
+    <h3>Pareto 前沿</h3>
+    <p>若另一款模型的代码量不多于它，质量分不低于它，且至少一项严格更好，它就不在前沿。计算使用舍入前的均值。阶梯线只表示当前模型集合中各行数预算能达到的最高分。</p>
+  </dialog>
 
   <dialog id="rules" aria-labelledby="rules-title">
     <div class="row"><h2 id="rules-title">CodeVideo-Eval v2.0 · 核验细则</h2><button id="close" aria-label="关闭">×</button></div>

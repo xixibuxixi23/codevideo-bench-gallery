@@ -152,13 +152,15 @@ $('#close').addEventListener('click', () => rules.close());
 // Presentation navigation also works directly from the file system.
 const slides = all('article');
 const chapters = all('nav a');
+$('#progress').append(...slides.map(() => document.createElement('i')));
+const twoDigits = value => String(value).padStart(2, '0');
 let page = 0;
 function go(index) {
   if (slides[index]) location.hash = slides[index].dataset.page;
 }
 function render() {
   stopPlayback();
-  rules.close();
+  all('dialog[open]').forEach(dialog => dialog.close());
   page = Math.max(0, slides.findIndex(s => s.dataset.page === location.hash.slice(1)));
   slides.forEach((s, i) => {
     s.hidden = i !== page;
@@ -166,11 +168,11 @@ function render() {
     else chapters[i].removeAttribute('aria-current');
   });
   document.title = slides[page].querySelector('h1').textContent + ' · CodeVideo';
-  $('#number').textContent = '0' + (page + 1) + ' / 04';
+  $('#number').textContent = twoDigits(page + 1) + ' / ' + twoDigits(slides.length);
   all('#progress i').forEach((s, i) => s.classList.toggle('active', i <= page));
   $('#prev').disabled = page === 0;
   $('#next').href = chapters[(page + 1) % slides.length].hash;
-  $('#next').textContent = ['下一个 Insight →', '下一个 Insight →', '查看打分指标 →', '回到开头 ↺'][page];
+  $('#next').textContent = ['下一个 Insight →', '下一个 Insight →', '查看打分指标 →', '查看 Pareto 前沿 →', '回到开头 ↺'][page];
   window.scrollTo(0, 0);
 }
 $('#prev').addEventListener('click', () => go(page - 1));
@@ -190,7 +192,7 @@ document.addEventListener('fullscreenchange', () => {
   full.setAttribute('aria-label', label);
 });
 document.addEventListener('keydown', e => {
-  if (rules.open || e.ctrlKey || e.altKey || e.metaKey || e.target.closest('video,select,input,textarea')) return;
+  if ($('dialog[open]') || e.ctrlKey || e.altKey || e.metaKey || e.target.closest('video,select,input,textarea')) return;
   if (e.key === 'ArrowRight' || e.key === 'PageDown') go(page + 1);
   else if (e.key === 'ArrowLeft' || e.key === 'PageUp') go(page - 1);
   else if (e.key.toLowerCase() === 'f' && !full.hidden) full.click();

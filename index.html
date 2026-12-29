@@ -223,7 +223,7 @@ html[data-theme="dark"] .qbtn.active { color: #061224; }
 .tbtn.analysis-link:hover { border-color: var(--accent); }
 .tbtn.demo-link { background:var(--accent); color:var(--surface); border-color:var(--accent); text-decoration:none; font-weight:700; gap:7px; }
 .tbtn.demo-link:hover { filter:brightness(.93); }
-.demo-links { width:100%; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
+.demo-links { width:100%; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; }
 .demo-links a { min-width:0; display:flex; flex-direction:column; gap:3px; padding:10px 12px; color:var(--text); background:var(--subtle); border:1px solid transparent; border-radius:8px; text-decoration:none; }
 .demo-links a:hover, .demo-links a:focus-visible { background:var(--accent-soft); border-color:var(--accent); }
 .demo-links a:last-child { background:var(--accent-soft); }
@@ -231,7 +231,7 @@ html[data-theme="dark"] .qbtn.active { color: #061224; }
 .demo-links b::after { content:'↗'; float:right; }
 .demo-links strong { font-size:14px; }
 .demo-links span { font-size:12px; color:var(--text-2); }
-@media (max-width:1180px) { .demo-links { grid-template-columns:1fr 1fr; } }
+@media (max-width:1180px) { .demo-links { grid-template-columns:1fr 1fr; } .demo-links a:last-child { grid-column:1/-1; } }
 @media (max-width:500px) { .demo-links a { padding:8px; } .demo-links strong { font-size:12px; } }
 .tbtn.on { color: #059669; border-color: rgba(5,150,105,0.42); background: rgba(16,185,129,0.09); }
 
@@ -708,6 +708,7 @@ html[data-theme="dark"] .prompt-tab.active { color: #061224; }
 
     <div class="stats-drawer" id="statsDrawer">
       <a class="tbtn analysis-link" style="margin-bottom:12px" href="./demo/index.html#metrics">现行 CodeVideo-Eval v2.0 评分公式与算例 ↗</a>
+      <a class="tbtn analysis-link" style="margin-bottom:12px" href="./demo/index.html#pareto">代码量与质量 Pareto 前沿 ↗</a>
       <div class="sd-kpis">
         <span>真实代码合规 (True SVR)：<strong>640 / 672 (95.2%)</strong></span>
         <span>原始 Strict Valid：<strong>637 / 672 (94.8%)</strong> <small>(含 3 例 docstring 注释误报)</small></span>
@@ -821,6 +822,7 @@ html[data-theme="dark"] .prompt-tab.active { color: #061224; }
           <a href="./demo/index.html#delta"><b>INSIGHT 02</b><strong>高密度时空增量信息注入</strong><span>局部裁片、连续帧、声画与版本差异</span></a>
           <a href="./demo/index.html#trial"><b>INSIGHT 03</b><strong>重渲慢，改一处又坏一处</strong><span>副本试跑 1–2 秒，验证后替换</span></a>
           <a href="./demo/index.html#metrics"><b>CODEVIDEO-EVAL v2.0</b><strong>打分指标与敲钟算例</strong><span>为何 89.44 分仍未通过核心要求？</span></a>
+          <a href="./demo/index.html#pareto"><b>PARETO · LOC</b><strong>代码量与视频质量</strong><span>对比六款模型的 Pareto 前沿</span></a>
         </nav>
         <div class="pb-chips">
           <span class="pb-chip">图库 CV 分数沿用 v1.0</span>

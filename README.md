@@ -2,6 +2,7 @@
 
 - **Live Gallery**: https://xixibuxixi23.github.io/codevideo-bench-gallery/
 - **[三个 Insight 互动演示](https://xixibuxixi23.github.io/codevideo-bench-gallery/demo/)** · [旧图去重](https://xixibuxixi23.github.io/codevideo-bench-gallery/demo/#cache) · [高密度时空增量信息注入](https://xixibuxixi23.github.io/codevideo-bench-gallery/demo/#delta) · [副本试跑](https://xixibuxixi23.github.io/codevideo-bench-gallery/demo/#trial) · [CodeVideo-Eval v2.0 打分指标](https://xixibuxixi23.github.io/codevideo-bench-gallery/demo/#metrics)
+- **[视频质量与代码量的 Pareto 前沿](https://xixibuxixi23.github.io/codevideo-bench-gallery/demo/#pareto)** · Core-28 · 共同 111 题 · 敲钟单题 · SVG 下载
 - **Interactive Experiment Analysis**: https://xixibuxixi23.github.io/codevideo-bench-gallery/analysis/
 - **Scope**: 14 Orthogonal Pillars × 8 Subtasks = **112 Pure-Video Tasks** (104 Video + 8 Joint 48kHz DSP AV) × **6 Flagship Native-Harness Models** = **672 Bare Runs**
 - **Six Flagship Models (`100%` Verbatim Bare Prompt)**:
@@ -13,5 +14,7 @@
 ### Presenting the demo
 
 Open [demo/index.html](demo/index.html) locally or use the live demo. Press **← / →** to change sections and **F** to toggle fullscreen on supported browsers.
+
+The Pareto view reports mean nonblank lines of code (LOC, including comments and helper scripts) separately from the quality score. Both axes use the same tasks. The default compares all six models on Core-28. The four-model comparison uses the 111 jointly scored tasks, excluding P01_07. The P12_01 view uses a logarithmic LOC axis. Select a judge or model to inspect the trade-off, or download the current chart as an SVG.
 
 The cost bars show total spending after the first draft in two separate v3.4 development pilots. The transmission and sandbox controls illustrate the proposed tools. The frame strip and waveform come from the P12_01 gallery video, and the P13_03 comparison uses the starter scene before and after the first requested edit. The scoring example illustrates the current v2.0 protocol. The existing 672-run gallery quality scores still use v1.0.
