@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CodeVideo · 三个 Insight 与打分指标</title>
-  <link rel="stylesheet" href="demo.css">
-  <script src="demo.js" defer></script>
+  <link rel="stylesheet" href="demo.css?v=delta2">
+  <script src="demo.js?v=delta2" defer></script>
 </head>
 <body>
   <header>
@@ -20,7 +20,7 @@
       </a>
       <nav aria-label="演示章节">
         <a href="#cache" aria-current="page"><i>01</i>旧图去重</a>
-        <a href="#delta"><i>02</i>声画对齐</a>
+        <a href="#delta"><i>02</i>高密度信息注入</a>
         <a href="#trial"><i>03</i>局部试跑</a>
         <a href="#metrics"><i>04</i>打分指标</a>
       </nav>
@@ -82,17 +82,46 @@
 
     <article data-page="delta" aria-labelledby="delta-heading" hidden>
       <div class="kicker"><b>INSIGHT 02</b> 静态截图容易误判</div>
-      <h1 id="delta-heading">钟声响了，槌头碰到钟了吗？</h1>
-      <p class="lead">离散截图会漏掉只持续一帧的闪烁。要核对敲击时刻，就把声音脉冲与前后五帧放在同一条时间轴上。</p>
+      <h1 id="delta-heading">高密度时空增量信息注入</h1>
+      <p class="lead">离散截图容易漏掉瞬间的闪烁和声画错位。工具扫描完整视频和音轨，把关键变化和精确时间戳直接注入主模型上下文。</p>
       <section class="studio" id="evidence">
         <div class="row">
-          <h2 id="evidence-label">P12_01 · 双节拍器敲钟</h2>
+          <h2 id="evidence-label">主模型收到的四类信息</h2>
           <div class="switch" role="group" aria-label="反馈类型">
-            <button data-view="audio" aria-pressed="true">声画对齐</button>
-            <button data-view="diff" aria-pressed="false">版本差异</button>
+            <button data-view="overview" aria-pressed="true">注入内容</button>
+            <button data-view="audio" aria-pressed="false">逐帧看敲钟</button>
+            <button data-view="diff" aria-pressed="false">对比两版</button>
           </div>
         </div>
-        <div class="inspection" id="audio">
+        <div id="overview">
+          <figure>
+            <div class="sample native"><img src="media/bell48.png" alt="第 48 帧中，槌头靠近钟沿的原尺寸局部"></div>
+            <figcaption><b><strong>空间</strong> · 1:1 局部裁片</b>保留关键区域的原始像素，检查接触点和细小缝隙。</figcaption>
+          </figure>
+          <figure>
+            <div class="sample sequence" role="img" aria-label="第 47 至 49 帧中槌头接近钟沿再离开">
+              <span><img src="media/bell47.png" alt=""></span>
+              <span><img src="media/bell48.png" alt=""></span>
+              <span><img src="media/bell49.png" alt=""></span>
+            </div>
+            <figcaption><b><strong>时间</strong> · 事件前后连续帧</b>围绕异常时刻连续取帧，检查闪烁、跳帧和速度突变。</figcaption>
+          </figure>
+          <figure>
+            <div class="sample pulse">
+              <img src="media/wave.svg" alt="音频脉冲出现在第 48 帧附近">
+              <span>2.003 s ↔ F48</span>
+            </div>
+            <figcaption><b><strong>声画</strong> · 音峰对应帧</b>把声音脉冲对准画面，核对钟响时槌头是否碰到钟。</figcaption>
+          </figure>
+          <figure>
+            <div class="sample revision-pair">
+              <span><img src="media/rev1.png" alt="修改前 Q3 为 48"></span>
+              <span><img src="media/rev2.png" alt="修改后 Q3 为 92"></span>
+            </div>
+            <figcaption><b><strong>版本</strong> · 局部变化对照</b>对齐新旧版本的同一时刻，只回传变化区域，检查是否误改。</figcaption>
+          </figure>
+        </div>
+        <div class="inspection" id="audio" hidden>
           <div>
             <div class="monitor">
               <img id="scene" src="media/bell48.png" width="960" height="540" alt="黄铜钟与两侧节拍器，标框对应右侧裁片">
@@ -128,8 +157,8 @@
         </div>
       </section>
       <div class="takeaway">
-        <div><h2>高密度时空与声画增量反馈</h2><small>02 · Compact Spatio-Temporal Delta</small></div>
-        <p>工具扫描原片和音轨，把闪烁前后的原尺寸连续帧、音峰对应帧和版本间局部变化裁片连同时间戳交给主模型。生成时不另请评分器，由主模型自己定位问题。</p>
+        <div><h2>用有限的 Token 看清关键变化</h2><small>02 · Compact Spatio-Temporal Delta</small></div>
+        <p>模块 1 省去重复画面，模块 2 把省下的上下文留给关键位置和关键时刻。工具只提供证据，生成时不另设评分器，由主模型判断哪里错了、该怎么改。</p>
       </div>
     </article>
 

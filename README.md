@@ -1,7 +1,7 @@
 # CodeVideo-ACL-112 · Interactive Pure-Code Video Benchmark Gallery (v3.0 · 6 Models · 672 Runs)
 
 - **Live Gallery**: https://xixibuxixi23.github.io/codevideo-bench-gallery/
-- **[三个 Insight 互动演示](https://xixibuxixi23.github.io/codevideo-bench-gallery/demo/)** · [旧图去重](https://xixibuxixi23.github.io/codevideo-bench-gallery/demo/#cache) · [声画对齐与版本差异](https://xixibuxixi23.github.io/codevideo-bench-gallery/demo/#delta) · [副本试跑](https://xixibuxixi23.github.io/codevideo-bench-gallery/demo/#trial) · [CodeVideo-Eval v2.0 打分指标](https://xixibuxixi23.github.io/codevideo-bench-gallery/demo/#metrics)
+- **[三个 Insight 互动演示](https://xixibuxixi23.github.io/codevideo-bench-gallery/demo/)** · [旧图去重](https://xixibuxixi23.github.io/codevideo-bench-gallery/demo/#cache) · [高密度时空增量信息注入](https://xixibuxixi23.github.io/codevideo-bench-gallery/demo/#delta) · [副本试跑](https://xixibuxixi23.github.io/codevideo-bench-gallery/demo/#trial) · [CodeVideo-Eval v2.0 打分指标](https://xixibuxixi23.github.io/codevideo-bench-gallery/demo/#metrics)
 - **Interactive Experiment Analysis**: https://xixibuxixi23.github.io/codevideo-bench-gallery/analysis/
 - **Scope**: 14 Orthogonal Pillars × 8 Subtasks = **112 Pure-Video Tasks** (104 Video + 8 Joint 48kHz DSP AV) × **6 Flagship Native-Harness Models** = **672 Bare Runs**
 - **Six Flagship Models (`100%` Verbatim Bare Prompt)**:

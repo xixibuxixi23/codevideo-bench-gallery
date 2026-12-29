@@ -106,6 +106,41 @@ figcaption {margin-top:9px}
 
 /* Frame inspection and pixel comparison */
 #evidence {gap:var(--gap)}
+#overview {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap);margin-block:auto}
+#overview figcaption {font:inherit;font-size:.95em;color:#c4d2e7;margin-top:1em}
+#overview b {display:block;font-size:1.13em;color:white;margin-bottom:.36em}
+.sample,.sample span {position:relative;overflow:hidden}
+.sample {display:flex;gap:3px;height:clamp(110px,16vh,180px);border-radius:10px;background:#1a304b}
+.sample span {flex:1}
+.native img,.sequence img {position:absolute;width:960px;height:540px;left:calc(50% - 540px);top:calc(50% - 165px)}
+.native img {left:calc(50% - 505px);top:calc(50% - 140px)}
+.sequence span:nth-child(2) {outline:2px solid var(--mint);outline-offset:-2px;z-index:1}
+.pulse {background:#1b324d repeating-linear-gradient(to right,#ffffff12 0 1px,transparent 1px 10%)}
+.pulse img {width:100%;height:55%;margin-top:5%}
+.pulse span {position:absolute;bottom:9%;width:100%;text-align:center;font:600 .94em var(--mono);color:var(--mint)}
+.pulse::before {content:"";position:absolute;left:50%;top:6%;height:61%;border-left:2px solid var(--mint)}
+.revision-pair img {position:absolute;height:288%;left:50%;top:50%;transform:translate(-29.5%,-35.6%)}
+@media (max-width:999px) {
+  #overview {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sample {height:118px}
+  .pulse img {margin-top:10px}
+}
+@media (max-width:560px) {
+  #evidence>.row {gap:12px}
+  #evidence .switch {width:100%}
+  #evidence .switch button {flex:1}
+  #overview figcaption {font-size:13px;margin-top:8px}
+  #overview b {font-size:14px}
+  .sample {height:92px}
+  .native img {left:calc(50% - 535px);top:calc(50% - 162px)}
+  .sequence img {left:calc(50% - 547px)}
+  .pulse span {font-size:12px}
+}
+@media (max-width:375px) {
+  nav {font-size:12px}
+  #overview {grid-template-columns:1fr}
+  #overview b {font-size:15px}
+}
 .inspection {display:grid;grid-template-columns:40fr 60fr;gap:clamp(24px,3vw,52px);align-items:stretch}
 .inspection>div:first-child {min-width:0;display:flex;flex-direction:column;justify-content:space-between}
 .inspect-right {display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-width:0}

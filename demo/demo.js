@@ -86,12 +86,17 @@ movie.addEventListener('ended', () => {
   stopPlayback();
   showFrame(48);
 });
+const evidenceTitles = {
+  overview: '主模型收到的四类信息',
+  audio: 'P12_01 · 钟响时，槌头碰到钟了吗？',
+  diff: 'P13_03 · 改动是否只发生在目标区域？'
+};
 choices('view', view => {
   stopPlayback();
-  $('#audio').hidden = view !== 'audio';
-  $('#diff').hidden = view !== 'diff';
-  $('#evidence-label').textContent = view === 'audio'
-    ? 'P12_01 · 双节拍器敲钟' : 'P13_03 · 四卡片监控大屏';
+  for (const id of Object.keys(evidenceTitles)) {
+    $('#' + id).hidden = view !== id;
+  }
+  $('#evidence-label').textContent = evidenceTitles[view];
 });
 
 // Trial spans are illustrative. No video or run is altered by the demo.
