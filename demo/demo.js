@@ -13,24 +13,22 @@ function choices(key, update) {
   select(buttons.find(b => b.getAttribute('aria-pressed') === 'true'));
 }
 
-// Illustrate a second inspection using the gallery's P12_07 keyframes.
-const sky = [12, 34, 60, 90, 108];
-const unchanged = [12, 34, 108];
-function skyImage(frame) {
-  return '<img src="media/sky' + frame + '.jpg" alt="烟花第 ' + frame + ' 帧">';
-}
-$('#sky').innerHTML = sky.map(frame => {
-  const same = unchanged.includes(frame);
-  return '<figure>' + skyImage(frame) + '<figcaption>F' + frame +
-    (same ? ' 未变' : ' <strong>变化</strong>') + '</figcaption></figure>';
-}).join('');
-choices('mode', mode => {
-  const compact = mode === 'dedup';
-  $('#append').classList.toggle('compact', compact);
-  $('#append').innerHTML = sky.map(frame => compact && unchanged.includes(frame)
-    ? '<code>#' + frame + '</code>' : skyImage(frame)).join('');
-  $('#sent').textContent = compact ? '只追加 2 张缩略图 + 3 个编号' : '重新发送 5 张全图';
-});
+// Show which archived frames would be included in the next model input.
+// Toggling a frame changes the preview only, never a live conversation.
+const recalls = all('#cache-demo .recall');
+recalls.forEach(button => button.addEventListener('click', () => {
+  const include = button.getAttribute('aria-pressed') !== 'true';
+  button.setAttribute('aria-pressed', include);
+  button.querySelector('img').hidden = !include;
+  button.querySelector('.summary').hidden = include;
+  button.querySelector('.recall-action').textContent =
+    (include ? '收起 ' : '调回 ') + button.dataset.version + ' 原图';
+
+  const images = 1 + recalls.filter(b => b.getAttribute('aria-pressed') === 'true').length;
+  $('#active-images').textContent = images + ' 张原图';
+  $('#sent').textContent = '本轮输入 ' + images + ' 张原图' +
+    (images < 3 ? ' + ' + (3 - images) + ' 条摘要' : '，可对照全部版本');
+}));
 
 // The 5 stills are zero-based, exact-PTS samples from the same 24 fps file as the audio.
 const movie = $('#movie');

@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CodeVideo · 三个 Insight 与打分指标</title>
-  <link rel="stylesheet" href="demo.css?v=5">
-  <script src="demo.js?v=5" defer></script>
+  <link rel="stylesheet" href="demo.css?v=6">
+  <script src="demo.js?v=6" defer></script>
   <script src="pareto.js" defer></script>
 </head>
 <body>
@@ -20,7 +20,7 @@
         CodeVideo <small>ACL-112</small>
       </a>
       <nav aria-label="演示章节">
-        <a href="#cache" aria-current="page"><i>01</i>旧图去重</a>
+        <a href="#cache" aria-current="page"><i>01</i>旧图归档</a>
         <a href="#delta"><i>02</i>高密度信息注入</a>
         <a href="#trial"><i>03</i>局部试跑</a>
         <a href="#metrics"><i>04</i>打分指标</a>
@@ -37,12 +37,12 @@
 
   <main class="wrap">
     <article data-page="cache" aria-labelledby="cache-heading">
-      <div class="kicker"><b>INSIGHT 01</b> 后半程空转</div>
-      <h1 id="cache-heading">首版之后，为什么还要反复传旧图？</h1>
-      <p class="lead">两组先导实验中，首版后仍花掉过半预算。每次检查都重发整张大图，模型就要反复读相同的画面。</p>
+      <div class="kicker"><b>INSIGHT 01</b> 版本越多，历史截图越积越多</div>
+      <h1 id="cache-heading">改到第三版，还要带着前两版的截图吗？</h1>
+      <p class="lead">每次改稿，截图都可能不同。即使过滤掉所有重复图片，过时的画面仍会留在对话里，占用上下文。</p>
       <div class="board">
         <section class="data">
-          <h2>首版后费用占比</h2>
+          <h2>首版后仍花掉过半预算</h2>
           <div class="measure">
             <div>GPT-6.3-Astra <small>25 题</small><strong>51.8%</strong></div>
             <div class="meter"><i style="width:51.8%"></i></div>
@@ -51,34 +51,50 @@
             <div>Opus 5.6 <small>20 题</small><strong>63.1%</strong></div>
             <div class="meter"><i style="width:63.1%"></i></div>
           </div>
-          <p class="detail">Astra 有 <b>17 / 25</b> 题首末版本分数下界相同，盲评也打平。这些题占其后段费用的 <b>59.7%</b>。</p>
-          <small>v3.4 开发集先导实验，统计首版后全部费用。旧图重读的费用未单独拆分。</small>
+          <small>v3.4 开发集先导实验，统计首版后全部费用占比。旧图重读的费用未单独拆分。</small>
+          <div class="detail">
+            <h3>只去掉重复图片，够吗？</h3>
+            <p>ACL-112 的 104 道单轮题中，Opus 重读同一路径 <b>316 次</b>，仅 <b>2 次</b>图片数据与上次完全相同。</p>
+          </div>
         </section>
         <section class="studio" id="cache-demo">
           <div class="row">
-            <h2>这轮检查要发什么？</h2>
-            <div class="switch" aria-label="传图策略" role="group">
-              <button data-mode="all" aria-pressed="false">整图重发</button>
-              <button data-mode="dedup" aria-pressed="true">压缩去重</button>
+            <h2>检查 V3 时，模型能看到什么？</h2>
+            <small>P13_03 · 同一帧 2.000 s · 方案示意</small>
+          </div>
+          <div class="version-grid">
+            <div></div>
+            <div><b>V1</b> 初稿</div>
+            <div><b>V2</b> 改柱高</div>
+            <div><b>V3</b> 加阈值线</div>
+            <div class="version-label">沿用会话<small>3 张原图</small></div>
+            <img src="media/rev1.png" alt="V1 初稿，左上图的 Q3 是蓝色柱，数值 48">
+            <img src="media/rev2.png" alt="V2 把 Q3 改为橙色柱，数值 92">
+            <img src="media/rev3.png" alt="V3 保留橙色柱，右上图增加阈值为 70 的虚线">
+            <div class="version-label"><strong>重建上下文</strong><small id="active-images">1 张原图</small></div>
+            <button type="button" class="recall" data-version="V1" aria-pressed="false">
+              <span class="summary">Q3 为 48</span>
+              <img hidden src="media/rev1.png" alt="V1 原图，Q3 为 48">
+              <span class="recall-action">调回 V1 原图</span>
+            </button>
+            <button type="button" class="recall" data-version="V2" aria-pressed="false">
+              <span class="summary">Q3 改为 92</span>
+              <img hidden src="media/rev2.png" alt="V2 原图，Q3 为 92">
+              <span class="recall-action">调回 V2 原图</span>
+            </button>
+            <div class="current-image">
+              <img src="media/rev3.png" alt="本轮输入的 V3 原图，保留 Q3 修改并新增阈值线">
             </div>
           </div>
-          <div class="frames" id="sky"></div>
-          <div class="message">
-            <div class="prefix">
-              <svg width="20" height="21" viewBox="0 0 22 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="10" width="16" height="12" rx="3"/><path d="M6 10V7a5 5 0 0 1 10 0v3M11 15v3"/></svg>
-              <b>历史前缀</b>
-            </div>
-            <span>+</span><div id="append" class="frames"></div>
-          </div>
-          <div class="row output">
-            <strong id="sent" aria-live="polite"></strong>
-            <small>P12_07 · 传输示意</small>
+          <div class="row archive-state">
+            <strong id="sent" aria-live="polite">本轮输入 1 张原图 + 2 条摘要</strong>
+            <small>点击 V1、V2 可调回或收起原图</small>
           </div>
         </section>
       </div>
       <div class="takeaway">
-        <div><h2>护缓存的旧图去重</h2><small>01 · Context &amp; Cache Hygiene</small></div>
-        <p>图片进会话前先压缩、去重。未变画面只追加短编号，按需取回原图。保留前序历史，让前缀缓存继续复用，由主模型决定何时达标停机。</p>
+        <div><h2>跨版本视觉上下文管理</h2><small>01 · Visual Context Management</small></div>
+        <p>换版时可重建上下文，保留任务要求和当前图。旧图存到会话外，只留摘要和编号，按需调回。重建可能降低前缀缓存命中率，能否省钱还要实测。</p>
       </div>
     </article>
 
@@ -160,7 +176,7 @@
       </section>
       <div class="takeaway">
         <div><h2>用有限的 Token 看清关键变化</h2><small>02 · Compact Spatio-Temporal Delta</small></div>
-        <p>模块 1 省去重复画面，模块 2 把省下的上下文留给关键位置和关键时刻。工具只提供证据，生成时不另设评分器，由主模型判断哪里错了、该怎么改。</p>
+        <p>模块 1 管理跨版本的历史截图，模块 2 提供本轮要检查的细节。工具只提供证据，生成时不另设评分器，由主模型判断哪里错了、怎么改、何时停。</p>
       </div>
     </article>
 
