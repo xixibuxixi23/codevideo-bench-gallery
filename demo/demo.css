@@ -183,6 +183,31 @@ figcaption {margin-top:9px}
   #overview {grid-template-columns:1fr}
   #overview b {font-size:15px}
 }
+/* An evenly sampled baseline for the same P12_01 video. */
+.baseline {grid-column:1/-1;display:grid;grid-template-columns:auto 24% 1fr;align-items:center;gap:var(--pad);border-top:1px solid var(--line);padding-top:var(--gap)}
+.baseline h3 {font-size:1.04em}
+.baseline-frames {display:flex;gap:6px}
+.baseline-frames span {flex:1;min-width:0;text-align:center;color:#c4d2e7;font:500 max(11px,.76em)/1.25 var(--mono)}
+.baseline-frames img {display:block;width:100%;aspect-ratio:16/9;border-radius:4px;margin-bottom:4px}
+.baseline p {color:#dae4f6;font-size:.94em;line-height:1.68}
+#overview .missed {display:inline;color:#ffbf98;font-size:inherit;margin:0}
+@media (min-width:1000px) and (max-height:960px) {
+  #overview {row-gap:1.35vh}
+  .baseline {padding-top:1.35vh}
+  #overview .sample {height:13vh}
+  #overview figcaption {margin-top:.65em}
+}
+@media (max-width:999px) {
+  .baseline {grid-template-columns:auto 1fr;gap:12px 24px}
+  .baseline-frames {max-width:350px}
+  .baseline p {grid-column:1/-1}
+  .baseline p br {display:none}
+}
+@media (max-width:560px) {
+  .baseline {grid-template-columns:1fr}
+  .baseline>div:first-child {display:flex;align-items:baseline;justify-content:space-between}
+  .baseline-frames {max-width:none}
+}
 .inspection {display:grid;grid-template-columns:40fr 60fr;gap:clamp(24px,3vw,52px);align-items:stretch}
 .inspection>div:first-child {min-width:0;display:flex;flex-direction:column;justify-content:space-between}
 .inspect-right {display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-width:0}

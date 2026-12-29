@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CodeVideo · 三个 Insight 与打分指标</title>
-  <link rel="stylesheet" href="demo.css?v=6">
+  <link rel="stylesheet" href="demo.css?v=6-sampling">
   <script src="demo.js?v=6" defer></script>
   <script src="pareto.js" defer></script>
 </head>
@@ -138,6 +138,18 @@
             </div>
             <figcaption><b><strong>版本</strong> · 局部变化对照</b>对齐新旧版本的同一时刻，只回传变化区域，检查是否误改。</figcaption>
           </figure>
+          <aside class="baseline" aria-label="常规信息反馈示例">
+            <div>
+              <h3>常规信息反馈</h3>
+              <small>示例 · 每 2 秒抽一帧</small>
+            </div>
+            <div class="baseline-frames" aria-label="等间隔抽取的三张全景截图">
+              <span><img src="media/t0.jpg" alt="双节拍器全景">0.25 s</span>
+              <span><img src="media/t4.jpg" alt="双节拍器全景">2.25 s</span>
+              <span><img src="media/t8.jpg" alt="双节拍器全景">4.25 s</span>
+            </div>
+            <p>模型先读渲染日志和视频规格，再看等间隔抽取的全景截图，音轨单独检查。<br>这三帧都<b class="missed">错过了 2.000 秒</b>，无法确认钟响时槌头有没有碰到钟。</p>
+          </aside>
         </div>
         <div class="inspection" id="audio" hidden>
           <div>
