@@ -221,6 +221,18 @@ html[data-theme="dark"] .qbtn.active { color: #061224; }
 .tbtn:hover { border-color: var(--accent); color: var(--text); }
 .tbtn.analysis-link { color: var(--accent); background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 32%, var(--border)); font-weight: 600; text-decoration: none; }
 .tbtn.analysis-link:hover { border-color: var(--accent); }
+.tbtn.demo-link { background:var(--accent); color:var(--surface); border-color:var(--accent); text-decoration:none; font-weight:700; gap:7px; }
+.tbtn.demo-link:hover { filter:brightness(.93); }
+.demo-links { width:100%; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
+.demo-links a { min-width:0; display:flex; flex-direction:column; gap:3px; padding:10px 12px; color:var(--text); background:var(--subtle); border:1px solid transparent; border-radius:8px; text-decoration:none; }
+.demo-links a:hover, .demo-links a:focus-visible { background:var(--accent-soft); border-color:var(--accent); }
+.demo-links a:last-child { background:var(--accent-soft); }
+.demo-links b { font-size:11px; color:var(--accent); }
+.demo-links b::after { content:'↗'; float:right; }
+.demo-links strong { font-size:14px; }
+.demo-links span { font-size:12px; color:var(--text-2); }
+@media (max-width:1180px) { .demo-links { grid-template-columns:1fr 1fr; } }
+@media (max-width:500px) { .demo-links a { padding:8px; } .demo-links strong { font-size:12px; } }
 .tbtn.on { color: #059669; border-color: rgba(5,150,105,0.42); background: rgba(16,185,129,0.09); }
 
 /* Stats Drawer */
@@ -665,6 +677,7 @@ html[data-theme="dark"] .prompt-tab.active { color: #061224; }
       <div class="tb-left">
         <span class="tb-view" id="viewTitle">全部任务</span>
         <span class="tb-count" id="viewCount">112 题 · 672 局</span>
+        <a class="tbtn demo-link" href="./demo/index.html"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path fill="currentColor" d="M2 0 12 6 2 12Z"/></svg>三个 Insight 与打分指标</a>
         <button class="tbtn" id="statsBtn">📊 评测总榜 (672局)</button>
         <a class="tbtn analysis-link" href="./analysis/"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16h16M3 12l5-6 4 4 5-7"/></svg>实验分析</a>
         <button class="tbtn" id="promptBtn">📋 完整提示词</button>
@@ -694,6 +707,7 @@ html[data-theme="dark"] .prompt-tab.active { color: #061224; }
     </header>
 
     <div class="stats-drawer" id="statsDrawer">
+      <a class="tbtn analysis-link" style="margin-bottom:12px" href="./demo/index.html#metrics">现行 CodeVideo-Eval v2.0 评分公式与算例 ↗</a>
       <div class="sd-kpis">
         <span>真实代码合规 (True SVR)：<strong>640 / 672 (95.2%)</strong></span>
         <span>原始 Strict Valid：<strong>637 / 672 (94.8%)</strong> <small>(含 3 例 docstring 注释误报)</small></span>
@@ -800,9 +814,16 @@ html[data-theme="dark"] .prompt-tab.active { color: #061224; }
     <div class="feed" id="feed">
       <div class="proto-banner">
         <div>
-          <strong>🏆 CodeVideo-ACL-112 全谱纯代码视频基准（v3.0 · 14 正交维 × 112 题 × 6 旗舰 = 672 局）</strong>：新增 <code>GPT-6.3-Astra (Codex · ultra)</code> 与 <code>Claude Opus 5.6 (Claude Code · max)</code> 全量 224 局最原始 Bare 评测结果及双独立 VLM + DOVER + L2 四层真值评分。
+          <strong>CodeVideo-ACL-112 · 纯代码视频生成基准</strong>　14 个维度 × 8 道题 × 6 款模型 · 672 局原生运行
         </div>
+        <nav class="demo-links" aria-label="三个 Insight 与打分指标">
+          <a href="./demo/index.html#cache"><b>INSIGHT 01</b><strong>首版后反复读旧图</strong><span>压缩去重，保留前缀缓存</span></a>
+          <a href="./demo/index.html#delta"><b>INSIGHT 02</b><strong>静态截图漏掉关键瞬间</strong><span>对齐连续帧与声音脉冲</span></a>
+          <a href="./demo/index.html#trial"><b>INSIGHT 03</b><strong>重渲慢，改一处又坏一处</strong><span>副本试跑 1–2 秒，验证后替换</span></a>
+          <a href="./demo/index.html#metrics"><b>CODEVIDEO-EVAL v2.0</b><strong>打分指标与敲钟算例</strong><span>为何 89.44 分仍未通过核心要求？</span></a>
+        </nav>
         <div class="pb-chips">
+          <span class="pb-chip">图库 CV 分数沿用 v1.0</span>
           <span class="pb-chip pb-chip-new">🔥 Astra 6.3 ultra: CV 79.2 · 100% SVR · 13.1m</span>
           <span class="pb-chip pb-chip-new">🔥 Opus 5.6 max: True CV 78.5 · AB盲评 +55.4% vs 5.5</span>
           <span class="pb-chip pb-chip-ok">总合规 640/672 (95.2%)</span>

@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CodeVideo · 三个 Insight 与打分指标</title>
+  <link rel="stylesheet" href="demo.css">
+  <script src="demo.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="../index.html" aria-label="CodeVideo 图库">
+        <svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="#2558e9"/>
+          <path d="M12 10 5 18l7 8M24 10l7 8-7 8" fill="none" stroke="white" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="m15 12 9 6-9 6Z" fill="white"/>
+        </svg>
+        CodeVideo <small>ACL-112</small>
+      </a>
+      <nav aria-label="演示章节">
+        <a href="#cache" aria-current="page"><i>01</i>旧图去重</a>
+        <a href="#delta"><i>02</i>声画对齐</a>
+        <a href="#trial"><i>03</i>局部试跑</a>
+        <a href="#metrics"><i>04</i>打分指标</a>
+      </nav>
+      <div class="actions">
+        <a href="../index.html">返回图库 ↗</a>
+        <button id="full" aria-label="进入全屏" title="进入全屏 (F)">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 7V2h5m6 0h5v5m0 6v5h-5m-6 0H2v-5"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article data-page="cache" aria-labelledby="cache-heading">
+      <div class="kicker"><b>INSIGHT 01</b> 后半程空转</div>
+      <h1 id="cache-heading">首版之后，为什么还要反复传旧图？</h1>
+      <p class="lead">两组先导实验中，首版后仍花掉过半预算。每次检查都重发整张大图，模型就要反复读相同的画面。</p>
+      <div class="board">
+        <section class="data">
+          <h2>首版后费用占比</h2>
+          <div class="measure">
+            <div>GPT-6.3-Astra <small>25 题</small><strong>51.8%</strong></div>
+            <div class="meter"><i style="width:51.8%"></i></div>
+          </div>
+          <div class="measure">
+            <div>Opus 5.6 <small>20 题</small><strong>63.1%</strong></div>
+            <div class="meter"><i style="width:63.1%"></i></div>
+          </div>
+          <p class="detail">Astra 有 <b>17 / 25</b> 题首末版本分数下界相同，盲评也打平。这些题占其后段费用的 <b>59.7%</b>。</p>
+          <small>v3.4 开发集先导实验，统计首版后全部费用。旧图重读的费用未单独拆分。</small>
+        </section>
+        <section class="studio" id="cache-demo">
+          <div class="row">
+            <h2>这轮检查要发什么？</h2>
+            <div class="switch" aria-label="传图策略" role="group">
+              <button data-mode="all" aria-pressed="false">整图重发</button>
+              <button data-mode="dedup" aria-pressed="true">压缩去重</button>
+            </div>
+          </div>
+          <div class="frames" id="sky"></div>
+          <div class="message">
+            <div class="prefix">
+              <svg width="20" height="21" viewBox="0 0 22 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="10" width="16" height="12" rx="3"/><path d="M6 10V7a5 5 0 0 1 10 0v3M11 15v3"/></svg>
+              <b>历史前缀</b>
+            </div>
+            <span>+</span><div id="append" class="frames"></div>
+          </div>
+          <div class="row output">
+            <strong id="sent" aria-live="polite"></strong>
+            <small>P12_07 · 传输示意</small>
+          </div>
+        </section>
+      </div>
+      <div class="takeaway">
+        <div><h2>护缓存的旧图去重</h2><small>01 · Context &amp; Cache Hygiene</small></div>
+        <p>图片进会话前先压缩、去重。未变画面只追加短编号，按需取回原图。保留前序历史，让前缀缓存继续复用，由主模型决定何时达标停机。</p>
+      </div>
+    </article>
+
+    <article data-page="delta" aria-labelledby="delta-heading" hidden>
+      <div class="kicker"><b>INSIGHT 02</b> 静态截图容易误判</div>
+      <h1 id="delta-heading">钟声响了，槌头碰到钟了吗？</h1>
+      <p class="lead">离散截图会漏掉只持续一帧的闪烁。要核对敲击时刻，就把声音脉冲与前后五帧放在同一条时间轴上。</p>
+      <section class="studio" id="evidence">
+        <div class="row">
+          <h2 id="evidence-label">P12_01 · 双节拍器敲钟</h2>
+          <div class="switch" role="group" aria-label="反馈类型">
+            <button data-view="audio" aria-pressed="true">声画对齐</button>
+            <button data-view="diff" aria-pressed="false">版本差异</button>
+          </div>
+        </div>
+        <div class="inspection" id="audio">
+          <div>
+            <div class="monitor">
+              <img id="scene" src="media/bell48.png" width="960" height="540" alt="黄铜钟与两侧节拍器，标框对应右侧裁片">
+              <span class="roi"></span>
+              <span id="time">F48 · 2.000 s</span>
+              <video id="movie" controls playsinline preload="none" hidden src="../videos/claude-opus-5.6/P12_01.mp4" aria-label="播放五秒钟原声样片"></video>
+            </div>
+            <div class="row caption"><small>Opus 5.6 · 24 fps</small><button class="link" id="play">▶ 播放原声样片</button></div>
+          </div>
+          <div class="inspect-right">
+            <div class="row"><b>钟沿局部 · 1:1 连续帧</b><button class="link" id="slow">▷ 逐帧慢放</button></div>
+            <div class="frames" id="strip"></div>
+            <div class="wave"><img src="media/wave.svg" alt="声音波形在 2.000 秒附近出现脉冲"><i></i></div>
+            <div class="row caption"><small>48 kHz 双声道</small><strong>音峰 2.003 s ↔ 第 48 帧</strong></div>
+          </div>
+        </div>
+        <div class="inspection" id="diff" hidden>
+          <div>
+            <div class="monitor">
+              <img src="media/rev2.png" alt="四卡片监控大屏，修改区域位于左上卡片 Q3" width="1280" height="720">
+              <span class="roi"></span>
+            </div>
+            <div class="row caption"><small>第 48 帧 · 2.000 s</small><strong>仅改左上角的 Q3</strong></div>
+          </div>
+          <div class="inspect-right">
+            <div class="row"><b>同一时刻的局部对照</b><small>Q3　48 → 92</small></div>
+            <div class="revisions">
+              <figure><div><img src="media/rev1.png" alt="初版的 Q3 柱高为 48，青色"></div><figcaption>原版 · 2.000 s</figcaption></figure>
+              <figure><div><img src="media/rev2.png" alt="新版本的 Q3 柱高为 92，橙色"></div><figcaption>副本 · 2.000 s</figcaption></figure>
+            </div>
+            <div class="row caption"><small>变化范围 67 × 198 px</small><strong>其余三张卡片与顶栏变化 0 px</strong></div>
+          </div>
+        </div>
+      </section>
+      <div class="takeaway">
+        <div><h2>高密度时空与声画增量反馈</h2><small>02 · Compact Spatio-Temporal Delta</small></div>
+        <p>工具扫描原片和音轨，把闪烁前后的原尺寸连续帧、音峰对应帧和版本间局部变化裁片连同时间戳交给主模型。生成时不另请评分器，由主模型自己定位问题。</p>
+      </div>
+    </article>
+
+    <article data-page="trial" aria-labelledby="trial-heading" hidden>
+      <div class="kicker"><b>INSIGHT 03</b> 反复渲染慢，覆盖原片风险高</div>
+      <h1 id="trial-heading">只改一次敲击，为什么要重跑整片？</h1>
+      <p class="lead">112 道题中，99 道使用 Blender、Three.js 或 OpenGL。把每次试错都写进正式成片，可能连已经做对的部分也改坏。</p>
+      <div class="board">
+        <section class="data">
+          <h2>3D / WebGL / OpenGL 任务</h2>
+          <div class="big">88.4% <small>99 / 112 题</small></div>
+          <div id="engines" aria-hidden="true"></div>
+          <div class="legend">
+            <span>Blender <b>59</b></span><span>Three.js <b>28</b></span>
+            <span>OpenGL <b>12</b></span><span>Python 2D <b>13</b></span>
+          </div>
+        </section>
+        <section class="studio" id="trial-demo">
+          <div class="row">
+            <h2>副本试跑示意</h2>
+            <div class="switch" role="group" aria-label="试跑片段长度">
+              <button data-len="1" aria-pressed="true">试跑 1 秒</button>
+              <button data-len="2" aria-pressed="false">2 秒</button>
+              <button data-len="5" aria-pressed="false">全片</button>
+            </div>
+          </div>
+          <div class="timeline">
+            <div class="ruler"><span>0 s</span><span>1 s</span><b>2 s</b><span>3 s</span><span>4 s</span><span>5 s</span></div>
+            <div id="film"></div>
+            <div class="row caption">
+              <span id="range"></span><strong id="reuse"></strong>
+            </div>
+          </div>
+          <div class="row verify">
+            <label for="regression">模拟检查结果</label>
+            <select id="regression">
+              <option value="ok">保护区与原有要求均通过</option>
+              <option value="pixels">未改区域出现漂移</option>
+              <option value="clause">原有要求出现退化</option>
+            </select>
+          </div>
+          <div id="outcome" role="status"></div>
+        </section>
+      </div>
+      <div class="takeaway">
+        <div><h2>副本局部试跑与保底替换</h2><small>03 · Sub-Clip Trial Sandbox</small></div>
+        <p>在副本上只渲染目标附近的 1–2 秒，未变画面直接复用。对比局部差异，确认保护区和原有要求都没有退化，再完整渲染并验证。通过后才替换 <code>output.mp4</code>。</p>
+      </div>
+    </article>
+
+    <article data-page="metrics" aria-labelledby="metrics-heading" hidden>
+      <div class="kicker"><b>CODEVIDEO-EVAL v2.0</b> 现行打分指标</div>
+      <h1 id="metrics-heading">89.44 分，为什么仍没通过核心要求？</h1>
+      <p class="lead">敲钟算例中，视频合规、画质满分，五条要求满足了四条。唯一漏掉的，恰好是“槌头敲到钟”。</p>
+      <div class="board scoring">
+        <section class="data definitions">
+          <h2>单题打分规则</h2>
+          <div><strong>TrueSVR</strong><p><b>交付与代码合规</b>　校验视频、音轨规格和源码有无违规读图。不合规记 0，整题归零。</p></div>
+          <div><strong>F</strong><p><b>需求达成率</b>　从原题提取 4–6 条等权要求，其中 1–2 条为核心。通过条数除以总条数。</p></div>
+          <div><strong>V</strong><p><b>指定风格下的视觉质量</b>　造型、结构与可读性、时间稳定性各评 0、0.5 或 1。三项取均值，任一项确认为 0 就归零。</p></div>
+          <button class="more" id="details">查看核验方法、未决项与过程指标 ↗</button>
+        </section>
+        <section class="studio" id="calculator">
+          <div class="row"><h2>敲钟 · 协议算例</h2><small>与图库样片的分数无关</small></div>
+          <div class="formula">Score = 100 × TrueSVR × √(F × V)</div>
+          <div class="switch" role="group" aria-label="改变算例条件">
+            <button data-case="miss" aria-pressed="true">漏掉敲击</button>
+            <button data-case="hit" aria-pressed="false">敲击达标</button>
+            <button data-case="flicker" aria-pressed="false">严重闪烁</button>
+            <button data-case="unknown" aria-pressed="false">接触未决</button>
+          </div>
+          <div id="results" aria-live="polite">
+            <div class="numbers">
+              <div><small>TrueSVR</small><b>1</b></div>
+              <div><small>达成率 F</small><b id="fulfillment"></b></div>
+              <div><small>画质 V</small><b id="visual"></b></div>
+              <div><small>Score</small><b id="score"></b></div>
+            </div>
+            <div class="row"><strong id="pass"></strong><small id="why"></small></div>
+          </div>
+        </section>
+      </div>
+      <div class="takeaway">
+        <div><h2>总分与核心通过率分开报</h2><small>Score · Core-Pass %</small></div>
+        <p>总分先逐题计算，再取平均。Core-Pass 要求合规、核心要求全部通过，且三项视觉分都大于 0。未决项 U 保留在分母，分别按 0 和 1 算出区间，主分取下界。</p>
+      </div>
+      <p class="note">图库 672 局原生运行的 TrueSVR 为 640 / 672（95.2%）。<a href="../index.html">图库质量榜</a>沿用 v1.0，尚未按 v2.0 全量重评。</p>
+    </article>
+  </main>
+
+  <footer class="wrap">
+    <div class="row">
+      <span class="position" id="number"></span>
+      <div id="progress" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <small>按 ← → 翻页</small>
+    </div>
+    <div class="row">
+      <button id="prev" aria-label="上一页">←</button>
+      <a id="next" href="#delta">下一个 Insight →</a>
+    </div>
+  </footer>
+
+  <dialog id="rules" aria-labelledby="rules-title">
+    <div class="row"><h2 id="rules-title">CodeVideo-Eval v2.0 · 核验细则</h2><button id="close" aria-label="关闭">×</button></div>
+    <h3>交付后独立核验</h3>
+    <p>视频要求 1280 × 720、24 fps、H.264，音画题还需 48 kHz 立体声。源码审计剔除注释和文档字符串，再检查是否越权读取参考图像素。</p>
+    <p>程序核验时序、声音事件、编辑保留区和四通道对齐。其余视觉事实由 Qwen3-VL-32B 在两个独立上下文中盲核，查看原尺寸全图与事件前后五帧的 1:1 局部图。重复事件合为一条要求，每次都满足才通过。</p>
+    <h3>未决率与盲评</h3>
+    <p>证据不足或核验无法达成一致时记 U。未决率为未决要求数与未决视觉项数之和，除以要求数加 3。报告 Score 区间、Core-Pass、F、V 及三项明细、TrueSVR 和 U 率。</p>
+    <p>AB/BA 交换展示顺序后盲评，两版文件完全相同与视觉平局分开统计，结果单列。</p>
+    <h3>首版到终稿的变化</h3>
+    <p>对照首版后的输入、输出与推理用量和得分变化。自检按查规格、抽帧、实际读图、定位事件四级记录，分别统计举证错位率和误放率。同一稿的净修复率等于修复率减去退化率。</p>
+  </dialog>
+</body>
+</html>

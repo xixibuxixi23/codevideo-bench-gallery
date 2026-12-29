@@ -1,6 +1,7 @@
 # CodeVideo-ACL-112 · Interactive Pure-Code Video Benchmark Gallery (v3.0 · 6 Models · 672 Runs)
 
 - **Live Gallery**: https://xixibuxixi23.github.io/codevideo-bench-gallery/
+- **[三个 Insight 互动演示](https://xixibuxixi23.github.io/codevideo-bench-gallery/demo/)** · [旧图去重](https://xixibuxixi23.github.io/codevideo-bench-gallery/demo/#cache) · [声画对齐与版本差异](https://xixibuxixi23.github.io/codevideo-bench-gallery/demo/#delta) · [副本试跑](https://xixibuxixi23.github.io/codevideo-bench-gallery/demo/#trial) · [CodeVideo-Eval v2.0 打分指标](https://xixibuxixi23.github.io/codevideo-bench-gallery/demo/#metrics)
 - **Interactive Experiment Analysis**: https://xixibuxixi23.github.io/codevideo-bench-gallery/analysis/
 - **Scope**: 14 Orthogonal Pillars × 8 Subtasks = **112 Pure-Video Tasks** (104 Video + 8 Joint 48kHz DSP AV) × **6 Flagship Native-Harness Models** = **672 Bare Runs**
 - **Six Flagship Models (`100%` Verbatim Bare Prompt)**:
@@ -8,3 +9,9 @@
   - **First-Gen Baselines (`high`)**: `GPT-6.2-Astra`, `Claude Opus 5.5`, `Kimi-K3.1-Pro`, `Gemini-4-Neon`
 - **Fixed Rendering Engines**: Blender 4.5 LTS OptiX (59), Three.js WebGL (28), Python 2D (13), Hardware OpenGL/GLSL EGL (12)
 - **4-Layer `CodeVideo-Eval v1.0`**: L1 SVR + AST Docstring-FP Forensic Audit, L2 Deterministic Domain Oracles, L3A DOVER/ObjAes, L3B Dual Non-Contestant VLM (`Qwen3-VL-32B` & `InternVL3-14B`), and L3C Swapped-Order AB/BA Blind Pairwise
+
+### Presenting the demo
+
+Open [demo/index.html](demo/index.html) locally or use the live demo. Press **← / →** to change sections and **F** to toggle fullscreen on supported browsers.
+
+The cost bars show total spending after the first draft in two separate v3.4 development pilots. The transmission and sandbox controls illustrate the proposed tools. The frame strip and waveform come from the P12_01 gallery video, and the P13_03 comparison uses the starter scene before and after the first requested edit. The scoring example illustrates the current v2.0 protocol. The existing 672-run gallery quality scores still use v1.0.
